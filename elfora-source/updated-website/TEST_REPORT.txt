@@ -1,0 +1,6 @@
+Shop category, search and price sorting work in embedded Chromium fixture.
+Motion pause/resume works.
+Demo basket, quantity changes, totals and checkout clear correctly using test storage.
+All 19 HTML pages rendered with images and local asset/link targets checked.
+390px mobile homepage and shop have no horizontal overflow; reduced motion honored.
+No JS page errors in embedded test. Direct URL navigation is blocked in this environment; hosting not verified.

@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "candy-cane-can",
+    "name": "Candy Cane Can",
+    "category": "Treats",
+    "price": 499,
+    "image": "can",
+    "status": "Physical prototype",
+    "size": "50 × 30.6 mm",
+    "colour": "Red, white & black",
+    "desc": "The little can that started it all. Red and white candy stripes, a raised candy cane and a proper miniature pull-tab lid.",
+    "detail": "A real printed prototype, photographed at home. The original lettering is being reviewed before any retail release."
+  },
+  {
+    "slug": "mini-pigs-and-blankets",
+    "name": "Mini Pigs & Blankets",
+    "category": "Treats",
+    "price": 549,
+    "image": "pigs",
+    "status": "Print prototype",
+    "size": "41 × 50 × 13.5 mm",
+    "colour": "Blue, white, red & black",
+    "desc": "A tiny blue sharing pouch with a plump shape, rippled seams and a festive chocolate-treat design.",
+    "detail": "Approved visual concept; rounded V3 print files exist. Hidden no-glue click-fit assembly and physical test prints are still required."
+  },
+  {
+    "slug": "candy-cane-bites",
+    "name": "Candy Cane Bites",
+    "category": "Treats",
+    "price": 549,
+    "image": "bites",
+    "status": "Print prototype",
+    "size": "41 × 50 × 13.5 mm",
+    "colour": "Yellow, white, red & black",
+    "desc": "A golden little sharing bag, inspired by festive confectionery and finished with crimped edges.",
+    "detail": "Approved visual concept; rounded V3 print files exist. Hidden no-glue click-fit assembly and physical test prints are still required."
+  },
+  {
+    "slug": "peppermint-bar",
+    "name": "Peppermint Bar",
+    "category": "Treats",
+    "price": 399,
+    "image": "bar",
+    "status": "Redesign in progress",
+    "size": "49 × 25 × 8.7 mm",
+    "colour": "Blue, white, red & black",
+    "desc": "A pocket-sized peppermint treat with striped wrapper ends and a candy swirl.",
+    "detail": "A physical V3 test print revealed lettering problems. The revised artwork has a smooth label, bold lettering and a proposed hidden click-fit joint; the updated printable model has not been validated."
+  },
+  {
+    "slug": "santa-sleigh-handheld",
+    "name": "Santa Sleigh Handheld",
+    "category": "Play",
+    "price": 699,
+    "image": "handheld",
+    "status": "Coming soon",
+    "size": "70 × 30 mm target",
+    "colour": "Green, red/orange & black",
+    "desc": "A festive handheld games-console prop for elves who stay up past bedtime.",
+    "detail": "Studio concept based on Licci’s original design. Fully sculpted retail model still needs development."
+  },
+  {
+    "slug": "christmas-trumpet",
+    "name": "Christmas Trumpet",
+    "category": "Music",
+    "price": 599,
+    "image": "trumpet",
+    "status": "Coming soon",
+    "size": "55 × 20 mm target",
+    "colour": "Gold/cream & red",
+    "desc": "A tiny trumpet for a midnight Christmas concert, with a flared bell and raised valves.",
+    "detail": "Studio concept based on Licci’s original design. Fully sculpted retail model still needs development."
+  },
+  {
+    "slug": "festive-guitar",
+    "name": "Festive Guitar",
+    "category": "Music",
+    "price": 699,
+    "image": "guitar",
+    "status": "Coming soon",
+    "size": "71 × 31 mm target",
+    "colour": "Mint green & festive accents",
+    "desc": "A merry mint-green guitar with a sound hole, festive decorations and strings.",
+    "detail": "Studio concept based on Licci’s original design. Fully sculpted retail model still needs development."
+  },
+  {
+    "slug": "snowman-tablet",
+    "name": "Snowman Tablet",
+    "category": "Play",
+    "price": 599,
+    "image": "tablet",
+    "status": "Coming soon",
+    "size": "60 × 44 mm target",
+    "colour": "White, red & black",
+    "desc": "A miniature tablet with a cheerful snowman lock screen and Christmas lights.",
+    "detail": "Studio concept based on Licci’s original design. Fully sculpted retail model still needs development."
+  },
+  {
+    "slug": "candy-stripe-lolly",
+    "name": "Candy Stripe Lolly",
+    "category": "Treats",
+    "price": 349,
+    "image": "lolly",
+    "status": "Coming soon",
+    "size": "45 × 25 mm target",
+    "colour": "Red & white",
+    "desc": "A classic peppermint-striped lolly prop, sized for tiny elf adventures.",
+    "detail": "Studio concept based on Licci’s original design. Fully sculpted retail model still needs development."
+  },
+  {
+    "slug": "christmas-piano",
+    "name": "Christmas Piano",
+    "category": "Music",
+    "price": 899,
+    "image": "piano",
+    "status": "Coming soon",
+    "size": "52 × 46 mm target",
+    "colour": "Red, green, black & white",
+    "desc": "A tiny upright piano with individual keys and a miniature music book.",
+    "detail": "Studio concept based on Licci’s original design. Fully sculpted retail model still needs development."
+  }
+]
