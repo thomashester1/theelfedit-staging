@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>The Elf Edit</title>
+<script>
+(function () {
+  var parts = location.pathname.split('/');
+  var file = parts.pop() || '';
+  var base = parts.join('/') + '/';
+  if (!/\.html$/i.test(file) || file.toLowerCase() === 'index.html' || file.toLowerCase() === '404.html') {
+    location.replace(base);
+    return;
+  }
+  location.replace(base + 'index.html#' + file + location.search);
+})();
+</script>
+</head>
+<body></body>
+</html>
