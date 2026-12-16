@@ -134,4 +134,9 @@ I searched every file inside The_Elf_Edit_Claude_Complete_Handover.zip, includin
 9. **Earlier notes conflict with later decisions.** HANDOVER_FOR_CLAUDE_OR_GROK.md says "Licci is the correct spelling" and mentions theelfedit.co.uk as unverified. Later live-site rules override both.
 
 ## What was pushed
-See the parent report. The Claude Complete Handover zip (81.8 MB) and the print files inside it are not website material. They are earlier print/CAD files and are kept on the box only.
+Repo thomashester1/theelfedit-staging, branch main, folder elfora-source/: 92 files added in commit 515fb4ae1b815700c348940c30b759057b3ed443.
+- SUMMARY.md, The_Elf_Edit_Current_Handover.md, The_Elf_Edit_Updated_Website.zip
+- updated-website/: everything unpacked from The_Elf_Edit_Updated_Website.zip (68 files)
+- claude-complete-handover/: START_HERE.txt, The_Elf_Edit_Claude_Handover.md, The_Elf_Edit_Claude_Handover.pdf and visuals/ (18 images)
+- Not pushed (3D print/CAD files, no Elfora copy; kept on the box): The_Elf_Edit_Claude_Complete_Handover.zip (81.8 MB) and the contents of claude-complete-handover/current_print_files/ and historical_superseded/.
+- No image was over 5 MB, so no compressed copies were needed.
