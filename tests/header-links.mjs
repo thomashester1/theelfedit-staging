@@ -1,5 +1,5 @@
 import { createRequire } from 'module';
-import { pathToFileURL } from 'url';
+import fs from 'fs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -11,6 +11,7 @@ const links = [
   { name: 'Treats', href: '#shop.html?category=Treats', hash: '#shop.html?category=Treats', heading: 'Small wonders', filter: 'Treats' },
   { name: 'Play', href: '#shop.html?category=Play', hash: '#shop.html?category=Play', heading: 'Small wonders', filter: 'Play' },
   { name: 'Music', href: '#shop.html?category=Music', hash: '#shop.html?category=Music', heading: 'Small wonders', filter: 'Music' },
+  { name: 'Elfora', href: '#/elfora', hash: '#/elfora', heading: 'ELFORA' },
   { name: 'Our story', href: '#story.html', hash: '#story.html', heading: 'It all started' },
   { name: 'Basket', href: '#basket.html', hash: '#basket.html', heading: 'Your little treasures' },
   { name: 'Logo', href: '#index.html', hash: '#index.html', heading: 'Little things', logo: true },
@@ -50,8 +51,10 @@ async function clickHeaderLink(page, link) {
     let s = location.hash.startsWith('#') ? location.hash.slice(1) : location.hash;
     try { s = decodeURIComponent(s); } catch (e) {}
     if (s.startsWith('/')) s = s.slice(1);
+    let expect = expected.hashBody;
+    if (expect.startsWith('/')) expect = expect.slice(1);
     const head = document.querySelector('h1')?.textContent || '';
-    if (s !== expected.hashBody || !head.includes(expected.heading)) return false;
+    if (s !== expect || !head.includes(expected.heading)) return false;
     if (expected.filter) return document.querySelector('.filterbar .active')?.dataset.filter === expected.filter;
     return true;
   }, { hashBody: link.hash.slice(1), heading: link.heading, filter: link.filter || '' });
@@ -134,6 +137,19 @@ async function runDeepAndBack(browser) {
     await page.goBack();
     await page.waitForFunction(() => (document.querySelector('h1')?.textContent || '').includes('Little things'));
     record(label, 'Back to home', (await heading(page)).includes('Little things'), page.url());
+    await page.locator('a.cta[href="#/elfora"]').click();
+    await page.waitForFunction(() => (document.querySelector('h1')?.textContent || '').includes('ELFORA'));
+    record(label, 'home promo Discover ELFORA', new URL(page.url()).hash === '#/elfora', page.url());
+    await page.goBack();
+    await page.waitForFunction(() => (document.querySelector('h1')?.textContent || '').includes('Little things'));
+    record(label, 'Back from Elfora', (await heading(page)).includes('Little things'), page.url());
+    await page.goto(BASE + '#/elfora', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => (document.querySelector('h1')?.textContent || '').includes('ELFORA'));
+    const elforaText = await page.locator('main').innerText();
+    record(label, 'deep link #/elfora', new URL(page.url()).hash === '#/elfora' && elforaText.includes('Coming soon') && elforaText.includes('A miniature beauty counter'), page.url());
+    await page.goto(BASE + '#/health-edit', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => location.hash === '#/elfora' && (document.querySelector('h1')?.textContent || '').includes('ELFORA'));
+    record(label, '#/health-edit redirect', new URL(page.url()).hash === '#/elfora', page.url());
     if (errors.length) record(label, 'console', false, errors.join(' | '));
     else record(label, 'console', true, 'no errors');
   } catch (e) {
@@ -143,8 +159,26 @@ async function runDeepAndBack(browser) {
   }
 }
 
+function recordBanned() {
+  let html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  html = html.replace(/<style>[\s\S]*?<\/style>/, '');
+  html = html.replace(/data:image\/[^"\\]+/g, '');
+  for (const id of ['data-demo-finish', 'elfedit-demo-cart-v1', 'Object.prototype']) html = html.split(id).join('');
+  const banned = ['concept', 'illustrative', 'prototype', 'demo', 'demonstration', 'proposed', 'studio', 'in development', 'preview', 'provisional'];
+  const low = html.toLowerCase();
+  let ok = true;
+  const bits = [];
+  for (const word of banned) {
+    const n = low.split(word).length - 1;
+    bits.push(`${word}=${n}`);
+    if (n) ok = false;
+  }
+  record('grep', 'banned words', ok, bits.join(', '));
+}
+
 const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
 try {
+  recordBanned();
   await runViewport(browser, 1366, 900);
   await runViewport(browser, 390, 844);
   await runDeepAndBack(browser);
