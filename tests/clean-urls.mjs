@@ -288,7 +288,9 @@ async function runFlows(browser) {
     await page.locator('header a.basketlink').click();
     await ready(page, 'Your little treasures');
     const basket = await page.locator('main').innerText();
+    const deliveryOk = basket.includes('UK delivery £3.99') && basket.includes('£8.98') && !basket.includes('£3.49');
     record(label, 'add to basket', pathOf(page) === '/basket' && basket.includes('Candy Cane Can'), pathOf(page));
+    record(label, 'basket delivery £3.99', deliveryOk, basket.replace(/\s+/g, ' ').slice(0, 160));
 
     await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
     await ready(page, 'Little things');
