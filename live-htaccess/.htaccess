@@ -1,0 +1,45 @@
+ErrorDocument 404 /404.html
+<IfModule mod_headers.c>
+  <FilesMatch "\.html?$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+RewriteEngine On
+
+# Old file paths. THE_REQUEST stops the index.html rule looping with the internal rewrite.
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?]
+RewriteRule ^index\.html$ / [R=301,L]
+
+RewriteCond %{QUERY_STRING} (^|&)category=Treats(&|$)
+RewriteRule ^shop\.html$ /treats? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)category=Play(&|$)
+RewriteRule ^shop\.html$ /play? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)category=Music(&|$)
+RewriteRule ^shop\.html$ /music? [R=301,L]
+RewriteRule ^shop\.html$ /shop? [R=301,L]
+
+RewriteRule ^story\.html$ /our-story [R=301,L]
+RewriteRule ^faq\.html$ /questions [R=301,L]
+RewriteRule ^delivery\.html$ /delivery [R=301,L]
+RewriteRule ^safety\.html$ /safety [R=301,L]
+RewriteRule ^privacy\.html$ /privacy [R=301,L]
+RewriteRule ^basket\.html$ /basket [R=301,L]
+RewriteRule ^checkout\.html$ /checkout [R=301,L]
+RewriteRule ^health-edit\.html$ /elfora [R=301,L]
+RewriteRule ^elfora\.html$ /elfora [R=301,L]
+RewriteRule ^health-edit/?$ /elfora [R=301,L]
+
+RewriteCond %{QUERY_STRING} (^|&)id=([a-z0-9-]+)(&|$)
+RewriteRule ^product\.html$ /product/%2? [R=301,L]
+RewriteRule ^product\.html$ /shop? [R=301,L]
+
+RewriteRule ^(candy-cane-can|mini-pigs-and-blankets|candy-cane-bites|peppermint-bar|santa-sleigh-handheld|christmas-trumpet|festive-guitar|snowman-tablet|candy-stripe-lolly|christmas-piano)\.html$ /product/$1 [R=301,L]
+
+# Canonical: no trailing slash.
+RewriteRule ^(shop|treats|play|music|elfora|our-story|questions|delivery|safety|privacy|basket|checkout)/$ /$1 [R=301,L]
+RewriteRule ^product/([a-z0-9-]+)/$ /product/$1 [R=301,L]
+
+# Known routes only. Unknown paths keep the real 404.
+RewriteRule ^(shop|treats|play|music|elfora|our-story|questions|delivery|safety|privacy|basket|checkout)$ /index.html [L]
+RewriteRule ^product/[a-z0-9-]+$ /index.html [L]

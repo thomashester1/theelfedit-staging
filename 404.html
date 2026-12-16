@@ -2,20 +2,88 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="robots" content="noindex,nofollow"/>
-<title>The Elf Edit</title>
+<title>Page not found | The Elf Edit</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fcf9f3;color:#1d2b24;font:16px/1.55 system-ui,sans-serif}
+.strip{background:#18382d;color:#f6e7c1;text-align:center;letter-spacing:.14em;text-transform:uppercase;font-size:11px;padding:10px 12px}
+main{max-width:640px;margin:0 auto;padding:64px 22px 80px;text-align:center}
+h1{font:700 46px/1.05 Georgia,serif;color:#18382d;margin:0 0 12px}
+p{color:#3d4a43}
+a.home{display:inline-block;margin-top:18px;background:#9d2435;color:#fff;text-decoration:none;padding:12px 22px;border-radius:28px;border:1px solid #c4a96b}
+</style>
 <script>
 (function () {
-  var parts = location.pathname.split('/');
-  var file = parts.pop() || '';
-  var base = parts.join('/') + '/';
-  if (!/\.html$/i.test(file) || file.toLowerCase() === 'index.html' || file.toLowerCase() === '404.html') {
-    location.replace(base);
-    return;
+  var path = location.pathname;
+  if (/\/404\.html$/.test(path)) return;
+  var parts = path.split('/').filter(Boolean);
+  var last = parts[parts.length - 1] || '';
+  var prev = parts[parts.length - 2] || '';
+  function root(n) {
+    var base = parts.slice(0, parts.length - n);
+    return base.length ? '/' + base.join('/') : '';
   }
-  location.replace(base + 'index.html#' + file + location.search);
+  function go(to) { location.replace(to); }
+  var htmlMap = {
+    'index.html': '/',
+    'shop.html': '/shop',
+    'story.html': '/our-story',
+    'faq.html': '/questions',
+    'delivery.html': '/delivery',
+    'safety.html': '/safety',
+    'privacy.html': '/privacy',
+    'basket.html': '/basket',
+    'checkout.html': '/checkout',
+    'health-edit.html': '/elfora',
+    'elfora.html': '/elfora',
+    'candy-cane-can.html': '/product/candy-cane-can',
+    'mini-pigs-and-blankets.html': '/product/mini-pigs-and-blankets',
+    'candy-cane-bites.html': '/product/candy-cane-bites',
+    'peppermint-bar.html': '/product/peppermint-bar',
+    'santa-sleigh-handheld.html': '/product/santa-sleigh-handheld',
+    'christmas-trumpet.html': '/product/christmas-trumpet',
+    'festive-guitar.html': '/product/festive-guitar',
+    'snowman-tablet.html': '/product/snowman-tablet',
+    'candy-stripe-lolly.html': '/product/candy-stripe-lolly',
+    'christmas-piano.html': '/product/christmas-piano'
+  };
+  if (htmlMap[last]) {
+    var params = new URLSearchParams(location.search);
+    if (last === 'shop.html') {
+      var cat = params.get('category');
+      if (cat === 'Treats') return go(root(1) + '/treats');
+      if (cat === 'Play') return go(root(1) + '/play');
+      if (cat === 'Music') return go(root(1) + '/music');
+    }
+    if (last === 'product.html') {
+      var id = params.get('id');
+      if (id && /^[a-z0-9-]+$/.test(id)) return go(root(1) + '/product/' + id);
+      return go(root(1) + '/shop');
+    }
+    return go(root(1) + htmlMap[last]);
+  }
+  var routes = {shop:1,treats:1,play:1,music:1,elfora:1,'our-story':1,questions:1,delivery:1,safety:1,privacy:1,basket:1,checkout:1,'health-edit':1};
+  if (routes[last]) {
+    var dest = root(1) + '/' + (last === 'health-edit' ? 'elfora' : last);
+    try { sessionStorage.setItem('elfedit-path', dest); } catch (e) {}
+    return go(root(1) + '/');
+  }
+  if (prev === 'product' && /^[a-z0-9-]+$/.test(last)) {
+    var destProduct = root(2) + '/product/' + last;
+    try { sessionStorage.setItem('elfedit-path', destProduct); } catch (e) {}
+    return go(root(2) + '/');
+  }
 })();
 </script>
 </head>
-<body></body>
+<body>
+<div class="strip">The Elf Edit</div>
+<main>
+<h1>Page not found</h1>
+<p>That page is not part of the collection.</p>
+<a class="home" href="/">Back to the home page</a>
+</main>
+</body>
 </html>
